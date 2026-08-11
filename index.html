@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="AURION EPMS AI Companion – offline-first performance, competency & succession simulator" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>AURION EPMS Companion</title>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AURION EPMS Companion</h1>
+      <span class="badge">v1.3 · Offline-first</span>
+    </div>
+    <div id="conn-status" class="status offline">Checking…</div>
+  </header>
+
+  <main>
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="active">
+      <div class="card">
+        <h2>Sign in</h2>
+        <p>Role-based access for workers, supervisors, admins and executives. All practice data stays on this device.</p>
+        <form id="login-form" style="margin-top:1rem">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required placeholder="admin / worker / supervisor" />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button type="submit" class="btn">Enter Companion</button>
+        </form>
+        <p style="margin-top:1rem;font-size:0.8rem;color:var(--muted)">
+          Demo: admin / aurion2026 · worker / worker123 · supervisor / super123
+        </p>
+      </div>
+    </section>
+
+    <!-- APP VIEW -->
+    <section id="app-view">
+      <div class="card">
+        <h2 id="welcome">Welcome</h2>
+        <p id="role-label"></p>
+        <div class="grid" id="module-grid">
+          <div class="role-card" data-mod="goals"><strong>Goal Cascading</strong><span>SMART + Shariah KPIs</span></div>
+          <div class="role-card" data-mod="feedback"><strong>Feedback Coach</strong><span>Conversation quality</span></div>
+          <div class="role-card" data-mod="competency"><strong>Competency</strong><span>Gap analysis</span></div>
+          <div class="role-card" data-mod="succession"><strong>Succession</strong><span>Readiness & risk</span></div>
+          <div class="role-card" data-mod="learning"><strong>Learning</strong><span>Modules + certificates</span></div>
+          <div class="role-card" data-mod="dashboard"><strong>Dashboard</strong><span>Executive view</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="content-area">
+        <h2>Select a module above</h2>
+        <p>All engines run locally. Content packs can be updated when online without reinstalling the app.</p>
+      </div>
+
+      <div class="card">
+        <button class="btn secondary" id="btn-update">Check for content updates</button>
+        <button class="btn secondary" id="btn-logout">Sign out</button>
+        <p class="status" id="update-status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("SW registered"))
+        .catch(err => console.warn("SW failed", err));
+    }
+  </script>
+</body>
+</html>
